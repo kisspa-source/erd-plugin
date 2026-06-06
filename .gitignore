@@ -1,0 +1,30 @@
+# ─── Gradle ───
+.gradle/
+**/build/
+!src/**/build/
+
+# ─── IntelliJ Platform 플러그인 샌드박스 ───
+.intellijPlatform/
+
+# ─── IntelliJ IDE 메타데이터 ───
+# (Gradle 프로젝트이므로 .idea 대부분은 재생성됨. 공유 불필요 항목 제외)
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/httpRequests/
+out/
+*.iml
+
+# ─── Kotlin ───
+.kotlin/
+
+# ─── 프론트엔드(JCEF 캔버스) ───
+canvas-frontend/node_modules/
+canvas-frontend/dist/
+# Vite 산출물은 빌드시 생성되어 리소스로 복사됨 (정본 아님)
+src/main/resources/web/
+
+# ─── OS ───
+.DS_Store
+Thumbs.db

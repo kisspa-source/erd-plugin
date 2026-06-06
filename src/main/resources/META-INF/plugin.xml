@@ -1,0 +1,25 @@
+<idea-plugin>
+  <id>com.example.dbm</id>
+  <name>DBM — DB Modeler</name>
+  <vendor>YourOrg</vendor>
+  <description><![CDATA[
+    IntelliJ(Community/Ultimate 공통)용 ER 모델링 플러그인.
+    모델을 텍스트(*.dbm.json)로 저장해 Git 친화적이며, PostgreSQL 리버스/포워드와
+    MyBatis/Spring Classic 코드 생성을 목표로 한다. (M0 스캐폴딩)
+  ]]></description>
+
+  <!-- Community/Ultimate 공통 → 코어 플랫폼 모듈만 의존. database 플러그인 의존 금지 -->
+  <depends>com.intellij.modules.platform</depends>
+
+  <resource-bundle>messages.DbmBundle</resource-bundle>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <!-- *.dbm.json 이중 확장자 매칭(단순 .json과 충돌 방지) -->
+    <fileType name="DBM Model"
+              implementationClass="com.example.dbm.filetype.DbmFileType"
+              fieldName="INSTANCE"
+              language=""
+              patterns="*.dbm.json"/>
+    <fileEditorProvider implementation="com.example.dbm.editor.DbmFileEditorProvider"/>
+  </extensions>
+</idea-plugin>
